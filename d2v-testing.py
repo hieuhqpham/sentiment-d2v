@@ -56,7 +56,7 @@ def d2vTrain():
 
     model.build_vocab(sentences.to_array())
 
-    for epoch in range(50):
+    for epoch in range(10):
         model.train(sentences.sentences_perm())
 
     model.save('res/imdb.d2v')

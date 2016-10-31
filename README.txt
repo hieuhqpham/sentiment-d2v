@@ -15,7 +15,7 @@ Requirements:
 	3. Gensim
 	through easy_install, anaconda, pip, etc.
 	4. Sklearn
-	5. A few hours to train models
+	5. A few hours (~3h) to train models with 50 epoches
 
 Instruction:	
 	Source code is straightforward
