@@ -61,28 +61,34 @@ def d2vTrain():
 
     model.save('res/imdb.d2v')
 
+TRAIN_SIZE = 12500
+TEST_SIZE = 12500
+DATA_SIZE = 25000
+
 def d2vTest():
     model = Doc2Vec.load('res/imdb.d2v')
-    train_arrays = numpy.zeros((25000, 100))
-    train_labels = numpy.zeros(25000)
-    for i in range(12500):
+    train_arrays = numpy.zeros((DATA_SIZE, 100))
+    train_labels = numpy.zeros(DATA_SIZE)
+    for i in range(TRAIN_SIZE):
         prefix_train_pos = 'TRAIN_POS_' + str(i)
-        prefix_train_neg = 'TRAIN_NEG_' + str(i)
-        train_arrays[i] = model.docvecs[prefix_train_pos]
-        train_arrays[12500 + i] = model.docvecs[prefix_train_neg]
+        train_arrays[i] = model.docvecs[prefix_train_pos]        
         train_labels[i] = 1
-        train_labels[12500 + i] = 0
+        # from TRAIN_SIZE to TRAIN_SIZE * 2 - 1
+        prefix_train_neg = 'TRAIN_NEG_' + str(i)
+        train_arrays[TRAIN_SIZE + i] = model.docvecs[prefix_train_neg]
+        train_labels[TRAIN_SIZE + i] = 0
 
-    test_arrays = numpy.zeros((25000, 100))
-    test_labels = numpy.zeros(25000)
+    test_arrays = numpy.zeros((DATA_SIZE, 100))
+    test_labels = numpy.zeros(DATA_SIZE)
 
-    for i in range(12500):
+    for i in range(TEST_SIZE):
         prefix_test_pos = 'TEST_POS_' + str(i)
-        prefix_test_neg = 'TEST_NEG_' + str(i)
         test_arrays[i] = model.docvecs[prefix_test_pos]
-        test_arrays[12500 + i] = model.docvecs[prefix_test_neg]
         test_labels[i] = 1
-        test_labels[12500 + i] = 0
+        # from TEST_SIZE to TEST_SIZE * 2 - 1
+        prefix_test_neg = 'TEST_NEG_' + str(i)
+        test_arrays[TEST_SIZE + i] = model.docvecs[prefix_test_neg]
+        test_labels[TEST_SIZE + i] = 0
 
     # simple classifier
     # LogisticRegression(C=1.0, class_weight=None, dual=False, fit_intercept=True, intercept_scaling=1, penalty='l2', random_state=None, tol=0.0001)
